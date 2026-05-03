@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 const BookingSchema = new mongoose.Schema(
   {
@@ -7,7 +7,7 @@ const BookingSchema = new mongoose.Schema(
     bookingReference: {
       type: String,
       unique: true,
-      default: () => 'GCB-' + uuidv4().split('-')[0].toUpperCase(),
+      default: () => 'GCB-' + randomUUID().split('-')[0].toUpperCase(),
     },
 
     // ─── Parties ──────────────────────────────────────────────────────────────
