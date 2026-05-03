@@ -1,6 +1,6 @@
 const { PutObjectCommand } = require('@aws-sdk/client-s3');
 const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 const { getR2Client } = require('../config/r2');
 const asyncHandler = require('../middleware/asyncHandler');
 const { sendResponse } = require('../utils/helpers');
@@ -39,7 +39,7 @@ exports.getPresignedUrl = asyncHandler(async (req, res) => {
   // Build safe file name and object key
   const safeFileName = fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
   const scopeFolder = scope === 'activity' ? 'activities' : scope === 'event' ? 'events' : 'profiles';
-  const key = `${scopeFolder}/${req.user.id}/${uuidv4()}-${safeFileName}`;
+  const key = `${scopeFolder}/${req.user.id}/${randomUUID()}-${safeFileName}`;
 
   const command = new PutObjectCommand({
     Bucket: bucket,

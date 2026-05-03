@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 const PaymentSchema = new mongoose.Schema(
   {
@@ -7,7 +7,7 @@ const PaymentSchema = new mongoose.Schema(
     transactionId: {
       type: String,
       unique: true,
-      default: () => 'TXN-' + uuidv4().split('-')[0].toUpperCase() + Date.now(),
+      default: () => 'TXN-' + randomUUID().split('-')[0].toUpperCase() + Date.now(),
     },
 
     // ─── Parties ──────────────────────────────────────────────────────────────

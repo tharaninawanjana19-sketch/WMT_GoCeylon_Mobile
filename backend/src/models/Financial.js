@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 // ─── Invoice ──────────────────────────────────────────────────────────────────
 const InvoiceSchema = new mongoose.Schema(
@@ -7,7 +7,7 @@ const InvoiceSchema = new mongoose.Schema(
     invoiceNumber: {
       type: String,
       unique: true,
-      default: () => 'INV-' + Date.now() + '-' + uuidv4().split('-')[0].toUpperCase(),
+      default: () => 'INV-' + Date.now() + '-' + randomUUID().split('-')[0].toUpperCase(),
     },
     payment: { type: mongoose.Schema.Types.ObjectId, ref: 'Payment', required: true },
     booking: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking', required: true },
@@ -47,7 +47,7 @@ const PayoutSchema = new mongoose.Schema(
     payoutReference: {
       type: String,
       unique: true,
-      default: () => 'PAY-' + uuidv4().split('-')[0].toUpperCase(),
+      default: () => 'PAY-' + randomUUID().split('-')[0].toUpperCase(),
     },
     totalAmount: { type: Number, required: true },
     currency: { type: String, default: 'LKR' },
